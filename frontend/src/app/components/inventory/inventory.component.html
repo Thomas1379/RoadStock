@@ -6,7 +6,7 @@
       <h1>Tableau de Bord - Inventaire</h1>
       <div class="header-actions">
         <button class="btn btn-secondary">⇄ Transférer du stock</button>
-        <button class="btn btn-primary">+ Nouveau Produit</button>
+        <button class="btn btn-primary" (click)="openCreateModal()">+ Nouveau Produit</button>
       </div>
     </div>
 
@@ -84,7 +84,7 @@
               </span>
           </td>
           <td class="text-center actions-cell">
-            <button class="btn-action edit" title="Modifier">✎ Éditer</button>
+            <button class="btn-action edit" (click)="openEditModal(product)" title="Modifier">✎ Éditer</button>
             <button class="btn-action transfer" (click)="openTransferModal(product)" title="Transférer du stock">
               ⇄ Transférer
             </button>
@@ -149,6 +149,110 @@
         <button class="btn btn-secondary" (click)="closeTransferModal()">Annuler</button>
         <button class="btn btn-success" (click)="confirmTransfer()">Confirmer le transfert</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modale Création / Édition de Produit -->
+  <div class="modal-backdrop" *ngIf="isProductModalOpen" (click)="closeProductModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ isEditMode ? 'Modifier le produit' : 'Nouveau produit' }}</h2>
+        <button type="button" class="btn-close" (click)="closeProductModal()">&times;</button>
+      </div>
+
+      <div *ngIf="productModalError" class="modal-alert error">
+        {{ productModalError }}
+      </div>
+
+      <form (ngSubmit)="saveProduct()" class="modal-form">
+        <div class="form-group">
+          <label for="prodName">Nom du produit *</label>
+          <input
+            id="prodName"
+            type="text"
+            name="name"
+            [(ngModel)]="productForm.name"
+            placeholder="Ex: T-Shirt Logo Tournée"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodCategory">Catégorie *</label>
+            <select id="prodCategory" name="category" [(ngModel)]="productForm.category">
+              <option *ngFor="let cat of categories" [ngValue]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodSize">Taille</label>
+            <select id="prodSize" name="size" [(ngModel)]="productForm.size">
+              <option [ngValue]="null">Aucune (-)</option>
+              <option *ngFor="let s of sizes" [ngValue]="s">{{ s }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodPrice">Prix unitaire (€) *</label>
+            <input
+              id="prodPrice"
+              type="number"
+              name="price"
+              step="0.01"
+              min="0"
+              [(ngModel)]="productForm.price"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prodThreshold">Seuil d'alerte</label>
+            <input
+              id="prodThreshold"
+              type="number"
+              name="alertThreshold"
+              min="0"
+              [(ngModel)]="productForm.alertThreshold"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodHomeStock">Stock Maison</label>
+            <input
+              id="prodHomeStock"
+              type="number"
+              name="homeStock"
+              min="0"
+              [(ngModel)]="productForm.homeStock"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prodGigStock">Stock Caisse</label>
+            <input
+              id="prodGigStock"
+              type="number"
+              name="gigStock"
+              min="0"
+              [(ngModel)]="productForm.gigStock"
+            />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" (click)="closeProductModal()" [disabled]="isSavingProduct">
+            Annuler
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="isSavingProduct">
+            {{ isSavingProduct ? 'Enregistrement...' : (isEditMode ? 'Mettre à jour' : 'Créer le produit') }}
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 </div>

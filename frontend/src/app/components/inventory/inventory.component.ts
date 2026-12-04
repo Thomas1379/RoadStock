@@ -2,7 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ProductService } from '../../services/product.service';
-import { Product, ProductCategory, StockTransferRequest } from '../../models/product.model';
+import {Product, ProductCategory, Size, StockTransferRequest} from '../../models/product.model';
 
 @Component({
   selector: 'app-inventory',
@@ -13,6 +13,8 @@ import { Product, ProductCategory, StockTransferRequest } from '../../models/pro
 })
 export class InventoryComponent implements OnInit {
   private readonly productService = inject(ProductService);
+  readonly categories = Object.values(ProductCategory);
+  readonly sizes = Object.values(Size);
 
   products: Product[] = [];
   selectedCategory: string = 'ALL';
@@ -25,7 +27,14 @@ export class InventoryComponent implements OnInit {
   transferToGig: boolean = true;
   transferErrorMessage: string | null = null;
 
-  readonly categories = Object.values(ProductCategory);
+  // État de la modale Création / Édition de produit
+  isProductModalOpen: boolean = false;
+  isEditMode: boolean = false;
+  isSavingProduct: boolean = false;
+  productModalError: string = '';
+
+  // Modèle du formulaire
+  productForm: Product = this.initEmptyProduct();
 
   ngOnInit(): void {
     this.loadProducts();
@@ -96,6 +105,71 @@ export class InventoryComponent implements OnInit {
       },
       error: (err) => {
         this.transferErrorMessage = err.error?.message || 'Erreur lors du transfert de stock.';
+      }
+    });
+  }
+
+  initEmptyProduct(): Product {
+    return {
+      name: '',
+      category: ProductCategory.TEE_SHIRT,
+      size: null,
+      price: 0,
+      homeStock: 0,
+      gigStock: 0,
+      alertThreshold: 5
+    };
+  }
+
+// Ouverture en mode Création (+ Nouveau Produit)
+  openCreateModal(): void {
+    this.isEditMode = false;
+    this.productForm = this.initEmptyProduct();
+    this.productModalError = '';
+    this.isProductModalOpen = true;
+  }
+
+// Ouverture en mode Édition (✎ Éditer sur une ligne)
+  openEditModal(product: Product): void {
+    this.isEditMode = true;
+    // Clonage de l'objet pour ne pas modifier le tableau en direct avant validation
+    this.productForm = { ...product };
+    this.productModalError = '';
+    this.isProductModalOpen = true;
+  }
+
+  closeProductModal(): void {
+    this.isProductModalOpen = false;
+    this.productModalError = '';
+  }
+
+  saveProduct(): void {
+    if (!this.productForm.name || this.productForm.name.trim() === '') {
+      this.productModalError = 'Le nom du produit est obligatoire.';
+      return;
+    }
+
+    if (this.productForm.price < 0 || this.productForm.homeStock < 0 || this.productForm.gigStock < 0) {
+      this.productModalError = 'Les prix et les stocks ne peuvent pas être négatifs.';
+      return;
+    }
+
+    this.isSavingProduct = true;
+    this.productModalError = '';
+
+    const request$ = this.isEditMode && this.productForm.id
+      ? this.productService.updateProduct(this.productForm.id, this.productForm)
+      : this.productService.createProduct(this.productForm);
+
+    request$.subscribe({
+      next: () => {
+        this.isSavingProduct = false;
+        this.closeProductModal();
+        this.loadProducts(); // Rafraîchit le tableau et les KPIs de l'inventaire
+      },
+      error: (err) => {
+        this.isSavingProduct = false;
+        this.productModalError = err.error?.message || 'Erreur lors de l’enregistrement du produit.';
       }
     });
   }
