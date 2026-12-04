@@ -5,9 +5,13 @@
     <div class="page-header">
       <h1>Tableau de Bord - Inventaire</h1>
       <div class="header-actions">
-        <button class="btn btn-secondary">⇄ Transférer du stock</button>
-        <button class="btn btn-primary" (click)="openCreateModal()">+ Nouveau Produit</button>
+        <button class="btn btn-secondary">Transférer du stock</button>
+        <button class="btn btn-primary" (click)="openCreateModal()">Nouveau Produit</button>
       </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert error">
+      {{ errorMessage }}
     </div>
 
     <!-- Bandeau KPI -->
@@ -84,10 +88,9 @@
               </span>
           </td>
           <td class="text-center actions-cell">
-            <button class="btn-action edit" (click)="openEditModal(product)" title="Modifier">✎ Éditer</button>
-            <button class="btn-action transfer" (click)="openTransferModal(product)" title="Transférer du stock">
-              ⇄ Transférer
-            </button>
+            <button class="btn-action edit" (click)="openEditModal(product)" title="Modifier">Éditer</button>
+            <button class="btn-action delete" (click)="deleteProduct(product)" title="Supprimer">Supprimer</button>
+            <button class="btn-action transfer" (click)="openTransferModal(product)" title="Transférer du stock">Transférer</button>
           </td>
         </tr>
 

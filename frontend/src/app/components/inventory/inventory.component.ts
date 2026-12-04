@@ -16,6 +16,8 @@ export class InventoryComponent implements OnInit {
   readonly categories = Object.values(ProductCategory);
   readonly sizes = Object.values(Size);
 
+  errorMessage: string = '';
+
   products: Product[] = [];
   selectedCategory: string = 'ALL';
   onlyLowStock: boolean = false;
@@ -170,6 +172,29 @@ export class InventoryComponent implements OnInit {
       error: (err) => {
         this.isSavingProduct = false;
         this.productModalError = err.error?.message || 'Erreur lors de l’enregistrement du produit.';
+      }
+    });
+  }
+
+  deleteProduct(product: Product): void {
+    if (!product.id) return;
+
+    const confirmed = window.confirm(
+      `Supprimer définitivement "${product.name}"${product.size ? ' (' + product.size + ')' : ''} ?`
+    );
+
+    if (!confirmed) return;
+
+    this.errorMessage = '';
+
+    this.productService.deleteProduct(product.id).subscribe({
+      next: () => {
+        this.loadProducts(); // Rafraîchit le tableau et les KPIs
+      },
+      error: (err) => {
+        this.errorMessage =
+          err.error?.message ||
+          'Impossible de supprimer ce produit (il est probablement lié à une vente existante).';
       }
     });
   }

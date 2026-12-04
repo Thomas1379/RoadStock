@@ -65,7 +65,7 @@ export class ProductService {
   }
 
   deleteProduct(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+    return this.http.delete<void>(`http://localhost:8080/api/products/${id}`);
   }
 
   transferStock(id: number, request: StockTransferRequest): Observable<Product> {
