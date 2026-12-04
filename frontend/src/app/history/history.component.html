@@ -96,7 +96,7 @@
         <td class="items-cell">
           <div *ngFor="let item of sale.items" class="sold-item-line">
             <span class="item-qty">{{ item.quantity }}x</span>
-            <span class="item-name">{{ item.product?.name || 'Article' }}</span>
+            <span class="item-name">{{ item.product.name || 'Article' }}</span>
             <span class="item-price">[{{ (item.unitPrice * item.quantity) | currency:'EUR':'symbol':'1.2-2' }}]</span>
           </div>
         </td>
