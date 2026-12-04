@@ -4,6 +4,7 @@ import fr.roadstock.api.entity.Product;
 import fr.roadstock.api.entity.ProductCategory;
 import fr.roadstock.api.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,9 +65,13 @@ public class ProductService {
     @Transactional
     public void deleteProduct(Long id) {
         if (!productRepository.existsById(id)) {
-            throw new IllegalArgumentException("Impossible de supprimer : produit introuvable avec l'id : " + id);
+            throw new IllegalArgumentException("Produit introuvable avec l'id : " + id);
         }
-        productRepository.deleteById(id);
+        try {
+            productRepository.deleteById(id);
+        } catch (DataIntegrityViolationException e) {
+            throw new IllegalStateException("Impossible de supprimer ce produit car il est lié à des ventes existantes.");
+        }
     }
 
     /**
