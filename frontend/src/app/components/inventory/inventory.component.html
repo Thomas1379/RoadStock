@@ -5,7 +5,6 @@
     <div class="page-header">
       <h1>Tableau de Bord - Inventaire</h1>
       <div class="header-actions">
-        <button class="btn btn-secondary">Transférer du stock</button>
         <button class="btn btn-primary" (click)="openCreateModal()">Nouveau Produit</button>
       </div>
     </div>
@@ -69,28 +68,28 @@
         </thead>
         <tbody>
         <tr *ngFor="let product of filteredProducts" [class.row-alert]="isLowStock(product)">
-          <td class="product-name">{{ product.name }}</td>
-          <td class="text-center">
+          <td data-label="Produit" class="product-name">{{ product.name }}</td>
+          <td data-label="Catégorie" class="text-center">
               <span class="badge category-badge">
                 {{ product.category }}
                 <ng-container *ngIf="product.size">({{ product.size }})</ng-container>
               </span>
           </td>
-          <td class="text-right font-mono">{{ product.price | number:'1.2-2' }} €</td>
-          <td class="text-center">{{ product.homeStock }}</td>
-          <td class="text-center" [class.text-danger]="product.gigStock === 0">
+          <td data-label="Prix" class="text-right font-mono">{{ product.price | number:'1.2-2' }} €</td>
+          <td data-label="Stock Maison" class="text-center">{{ product.homeStock }}</td>
+          <td data-label="Stock Caisse" class="text-center" [class.text-danger]="product.gigStock === 0">
             {{ product.gigStock }}
           </td>
-          <td class="text-center">
+          <td data-label="Stock Total" class="text-center">
               <span class="stock-total" [class.stock-warning]="isLowStock(product)">
                 {{ product.homeStock + product.gigStock }}
                 <span *ngIf="isLowStock(product)" title="Seuil critique : {{ product.alertThreshold }}">⚠️</span>
               </span>
           </td>
-          <td class="text-center actions-cell">
+          <td data-label="Actions" class="text-center actions-cell">
             <button class="btn-action edit" (click)="openEditModal(product)" title="Modifier">Éditer</button>
             <button class="btn-action delete" (click)="deleteProduct(product)" title="Supprimer">Supprimer</button>
-            <button class="btn-action transfer" (click)="openTransferModal(product)" title="Transférer du stock">Transférer</button>
+            <button class="btn-action transfer" (click)="openTransferModal(product)">Transférer</button>
           </td>
         </tr>
 

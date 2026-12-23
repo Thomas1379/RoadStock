@@ -39,7 +39,7 @@ export interface SaleResponse {
 
 export class ProductService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'http://localhost:8080/api/products';
+  private readonly apiUrl = `http://${window.location.hostname}:8080/api/products`;
 
   getAllProducts(category?: ProductCategory): Observable<Product[]> {
     if (category) {
@@ -65,19 +65,18 @@ export class ProductService {
   }
 
   deleteProduct(id: number): Observable<void> {
-    return this.http.delete<void>(`http://localhost:8080/api/products/${id}`);
-  }
+    return this.http.delete<void>(`http://${window.location.hostname}:8080/api/products/${id}`);  }
 
   transferStock(id: number, request: StockTransferRequest): Observable<Product> {
     return this.http.post<Product>(`${this.apiUrl}/${id}/transfer`, request);
   }
 
   createSale(request: CreateSaleRequest): Observable<any> {
-    return this.http.post('http://localhost:8080/api/sales', request);
+    return this.http.post('http://`http://${window.location.hostname}:8080/api/sales`/api/sales', request);
   }
 
   getAllSales(): Observable<SaleResponse[]> {
-    return this.http.get<SaleResponse[]>('http://localhost:8080/api/sales');
+    return this.http.get<SaleResponse[]>('http://`http://${window.location.hostname}:8080/api/sales`/api/sales');
   }
 
 }

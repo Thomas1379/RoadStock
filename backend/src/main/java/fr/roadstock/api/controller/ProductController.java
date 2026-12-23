@@ -25,7 +25,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:4200") // Permet à Angular de requêter l'API sans blocage CORS
+@CrossOrigin(originPatterns = "*")
 public class ProductController {
 
     private final ProductService productService;
