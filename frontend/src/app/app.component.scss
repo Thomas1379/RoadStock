@@ -41,3 +41,41 @@
 .main-content {
   padding: 16px;
 }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 10px;
+    overflow: hidden;
+  }
+
+  .app-header .brand {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .app-header .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .app-header .main-nav a {
+    flex: 1 1 auto;
+    text-align: center;
+    white-space: nowrap;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+}

@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+
+  /* Évite le zoom auto sur iPhone/Safari quand on tape dans un input */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  /* Boutons plus faciles à cliquer au pouce */
+  button {
+    min-height: 40px;
+  }
+
+  /* Les tableaux deviennent scrollables horizontalement sans casser la page */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}

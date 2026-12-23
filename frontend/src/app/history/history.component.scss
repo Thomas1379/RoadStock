@@ -1,9 +1,14 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 .history-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 20px;
 }
 
 /* En-tête */
@@ -11,6 +16,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 
   .header-titles {
     h1 {
@@ -29,6 +35,7 @@
   .btn-export {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 10px 18px;
     background-color: #ffffff;
@@ -81,6 +88,7 @@
   flex-direction: column;
   position: relative;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  min-width: 0;
 
   .kpi-label {
     font-size: 0.75rem;
@@ -142,6 +150,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   background-color: #ffffff;
   padding: 12px 18px;
   border: 1px solid #e5e7eb;
@@ -301,5 +310,177 @@
 
   .text-right {
     text-align: right;
+  }
+}
+
+/* ===========================
+   VERSION SMARTPHONE (<= 768px)
+   =========================== */
+@media (max-width: 768px) {
+  .history-container {
+    padding: 12px;
+    gap: 14px;
+    overflow-x: hidden;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    .header-titles h1 {
+      font-size: 1.35rem;
+    }
+
+    .header-actions {
+      width: 100%;
+
+      .btn-export {
+        width: 100%;
+        min-height: 44px;
+      }
+    }
+  }
+
+  /* Cartes KPI en 1 colonne pleine largeur */
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .kpi-card {
+    padding: 14px 16px;
+
+    .kpi-value {
+      font-size: 1.35rem;
+    }
+
+    .kpi-badge {
+      top: 14px;
+      right: 14px;
+    }
+  }
+
+  /* Barre de filtres empilée */
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+    gap: 10px;
+
+    .filter-group {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+
+      select {
+        width: 100%;
+        min-height: 40px;
+        font-size: 16px;
+      }
+    }
+
+    .counter-badge {
+      text-align: right;
+      font-size: 0.8rem;
+    }
+  }
+
+  /* Tableau transformé en cartes de tickets */
+  .table-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .history-table {
+    display: block;
+    width: 100%;
+
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    tbody tr {
+      display: block;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    tbody td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+      text-align: right;
+      font-size: 0.9rem;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6b7280;
+        text-align: left;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    tbody td.items-cell {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      gap: 6px;
+
+      .items-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding-left: 4px;
+      }
+
+      .sold-item-line {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+    }
+
+    tbody td.date-cell {
+      white-space: normal;
+    }
+
+    tbody td.amount-cell {
+      padding-top: 8px;
+
+      strong {
+        font-size: 1.1rem;
+      }
+    }
+
+    tbody td.empty-state {
+      display: block;
+      text-align: center;
+      padding: 24px;
+
+      &::before {
+        display: none;
+      }
+    }
   }
 }

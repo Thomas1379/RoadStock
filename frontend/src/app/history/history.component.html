@@ -83,33 +83,35 @@
 
       <tr *ngFor="let sale of filteredSales">
         <!-- Numéro de ticket formaté TK-XXXX -->
-        <td class="ticket-cell">
+        <td data-label="Ticket" class="ticket-cell">
           <strong>#TK-{{ sale.id.toString().padStart(4, '0') }}</strong>
         </td>
 
         <!-- Date et Heure -->
-        <td class="date-cell">
+        <td data-label="Date / Heure" class="date-cell">
           {{ sale.saleDate | date:'dd/MM/yyyy, HH:mm':'Europe/Paris' }}
         </td>
 
         <!-- Lignes d'articles vendus -->
-        <td class="items-cell">
-          <div *ngFor="let item of sale.items" class="sold-item-line">
-            <span class="item-qty">{{ item.quantity }}x</span>
-            <span class="item-name">{{ item.product.name || 'Article' }}</span>
-            <span class="item-price">[{{ (item.unitPrice * item.quantity) | currency:'EUR':'symbol':'1.2-2' }}]</span>
+        <td data-label="Articles" class="items-cell">
+          <div class="items-list">
+            <div *ngFor="let item of sale.items" class="sold-item-line">
+              <span class="item-qty">{{ item.quantity }}x</span>
+              <span class="item-name">{{ item.product.name || 'Article' }}</span>
+              <span class="item-price">[{{ (item.unitPrice * item.quantity) | currency:'EUR':'symbol':'1.2-2' }}]</span>
+            </div>
           </div>
         </td>
 
         <!-- Mode de paiement -->
-        <td class="payment-cell">
-            <span class="badge" [class.badge-card]="sale.paymentMethod === 'CARD'" [class.badge-cash]="sale.paymentMethod === 'CASH'">
-              {{ sale.paymentMethod === 'CARD' ? '💳 CB (SumUp)' : '💵 Espèces' }}
-            </span>
+        <td data-label="Paiement" class="payment-cell">
+          <span class="badge" [class.badge-card]="sale.paymentMethod === 'CARD'" [class.badge-cash]="sale.paymentMethod === 'CASH'">
+            {{ sale.paymentMethod === 'CARD' ? '💳 CB (SumUp)' : '💵 Espèces' }}
+          </span>
         </td>
 
         <!-- Montant Total -->
-        <td class="amount-cell text-right">
+        <td data-label="Montant" class="amount-cell text-right">
           <strong>{{ sale.totalAmount | currency:'EUR':'symbol':'1.2-2' }}</strong>
         </td>
       </tr>
